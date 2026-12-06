@@ -1,0 +1,17 @@
+@import "gruvbox-dark"
+
+window {
+	width:            680px;
+}
+
+entry {
+	placeholder:      "Keybinding ...";
+}
+
+listview {
+	lines:            14;
+}
+
+element {
+	children:         [ element-text ];
+}

@@ -1,0 +1,54 @@
+@import "gruvbox-dark"
+
+window {
+	width:            960px;
+}
+
+mainbox {
+	padding:          14px;
+	spacing:          0px;
+	children:         [ listview ];
+}
+
+listview {
+	columns:          3;
+	lines:            2;
+	flow:             horizontal;
+	fixed-columns:    true;
+	fixed-height:     false;
+	cycle:            true;
+	scrollbar:        false;
+	spacing:          12px;
+	border:           0px;
+}
+
+element {
+	orientation:      vertical;
+	padding:          10px;
+	spacing:          8px;
+	border:           1px;
+	border-color:     transparent;
+	border-radius:    0px;
+	children:         [ element-icon, element-text ];
+}
+
+element selected.normal {
+	background-color: @bg1;
+	text-color:       @accent2;
+	border-color:     @accent;
+}
+
+element-icon {
+	size:             280px;
+	squared:          false;
+	horizontal-align: 0.5;
+	vertical-align:   0.5;
+	background-color: transparent;
+}
+
+element-text {
+	horizontal-align: 0.5;
+	vertical-align:   0.5;
+	background-color: transparent;
+	text-color:       inherit;
+}

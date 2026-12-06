@@ -1,0 +1,32 @@
+{
+  "name": "tokyonight",
+  "display_name": "Tokyo Night",
+  "wallpaper_dir": "~/.local/share/assets/wallpaper/tokyonight",
+  "bat_theme": "Catppuccin Mocha",
+  "nvim_colorscheme": "tokyonight-night",
+  "colors": {
+    "bg0_h": "#16161e",
+    "bg0": "#1a1b26",
+    "bg1": "#24283b",
+    "bg2": "#414868",
+    "fg0": "#c0caf5",
+    "fg1": "#a9b1d6",
+    "fg4": "#787c99",
+    "gray": "#565f89",
+    "red": "#f7768e",
+    "green": "#9ece6a",
+    "yellow": "#e0af68",
+    "blue": "#7aa2f7",
+    "purple": "#bb9af7",
+    "aqua": "#7dcfff",
+    "orange": "#ff9e64",
+    "accent": "#7aa2f7",
+    "accent2": "#bb9af7"
+  },
+  "ansi": [
+    "#15161e", "#f7768e", "#9ece6a", "#e0af68",
+    "#7aa2f7", "#bb9af7", "#7dcfff", "#a9b1d6",
+    "#414868", "#f7768e", "#9ece6a", "#e0af68",
+    "#7aa2f7", "#bb9af7", "#7dcfff", "#c0caf5"
+  ]
+}

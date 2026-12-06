@@ -1,0 +1,22 @@
+@import "gruvbox-dark"
+
+window {
+	width:            420px;
+}
+
+mainbox {
+	padding:          12px;
+	spacing:          0px;
+	children:         [ listview ];
+}
+
+listview {
+	lines:            6;
+	columns:          1;
+	fixed-height:     false;
+}
+
+element {
+	padding:          10px 12px;
+	children:         [ element-text ];
+}

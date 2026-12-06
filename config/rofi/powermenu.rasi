@@ -1,0 +1,89 @@
+@import "gruvbox-dark"
+
+window {
+	width:            560px;
+}
+
+mainbox {
+	padding:          14px;
+	spacing:          14px;
+	children:         [ inputbar, listview ];
+}
+
+inputbar {
+	orientation:      horizontal;
+	background-color: transparent;
+	padding:          0px;
+	spacing:          12px;
+	border:           0px;
+	children:         [ prompt, message ];
+}
+
+prompt {
+	expand:           false;
+	background-color: @accent;
+	text-color:       @bg0-h;
+	font:             "GeistMono Nerd Font Bold 12";
+	padding:          6px 14px;
+	border-radius:    0px;
+	vertical-align:   0.5;
+	horizontal-align: 0.5;
+}
+
+message {
+	expand:           true;
+	background-color: transparent;
+	border:           0px;
+	padding:          0px;
+	margin:           0px;
+}
+
+textbox {
+	expand:           true;
+	background-color: transparent;
+	text-color:       @fg4;
+	vertical-align:   0.5;
+	horizontal-align: 1.0;
+}
+
+listview {
+	columns:          5;
+	lines:            1;
+	flow:             horizontal;
+	fixed-columns:    true;
+	fixed-height:     true;
+	cycle:            true;
+	scrollbar:        false;
+	spacing:          12px;
+	border:           0px;
+}
+
+element {
+	orientation:      vertical;
+	padding:          22px 0px;
+	border:           1px;
+	border-color:     @bg2;
+	border-radius:    0px;
+	children:         [ element-text ];
+}
+
+element normal.normal,
+element alternate.normal {
+	background-color: @bg0;
+	text-color:       @fg1;
+}
+
+element selected.normal {
+	background-color: @bg1;
+	text-color:       @accent2;
+	border-color:     @accent;
+}
+
+element-text {
+	expand:           true;
+	font:             "GeistMono Nerd Font Propo 24";
+	background-color: transparent;
+	text-color:       inherit;
+	horizontal-align: 0.5;
+	vertical-align:   0.5;
+}

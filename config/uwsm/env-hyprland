@@ -1,0 +1,20 @@
+# Dedicated NVIDIA RTX 5050 primary (ASUS MUX dGPU mode)
+# Uses stable PCI paths so cardN renumbering across reboots cannot break GPU selection.
+_dgpu="$(readlink -f /dev/dri/by-path/pci-0000:01:00.0-card 2>/dev/null)"
+_igpu="$(readlink -f /dev/dri/by-path/pci-0000:00:02.0-card 2>/dev/null)"
+_mux="$(cat /sys/devices/platform/asus-nb-wmi/gpu_mux_mode 2>/dev/null)"
+
+if [ "$_mux" = "0" ] && [ -e "$_dgpu" ]; then
+    # Dedicated MUX mode: all displays are wired to NVIDIA; don't initialize headless Intel iGPU
+    export AQ_DRM_DEVICES="$_dgpu"
+elif [ -e "$_dgpu" ] && [ -e "$_igpu" ]; then
+    export AQ_DRM_DEVICES="${_dgpu}:${_igpu}"
+elif [ -e "$_dgpu" ]; then
+    export AQ_DRM_DEVICES="$_dgpu"
+fi
+unset _dgpu _igpu _mux
+
+# Atomic KMS is enabled (requires nvidia_drm fbdev=0 in /etc/modprobe.d/nvidia.conf)
+# so NVIDIA gets explicit IN_FENCE_FD sync fences and avoids stale-frame flickering in rofi.
+# Uncomment the line below only if HDMI ever hits "Flip event timeout" again:
+# export AQ_NO_ATOMIC=1

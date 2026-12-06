@@ -1,0 +1,71 @@
+return {
+	"LunarVim/breadcrumbs.nvim",
+	event = { "BufReadPost", "BufNewFile" },
+	dependencies = {
+		"SmiteshP/nvim-navic",
+	},
+	config = function()
+		require("nvim-navic").setup({
+			icons = {
+				Array = " ",
+				Boolean = " ",
+				Class = " ",
+				Color = " ",
+				Constant = " ",
+				Constructor = " ",
+				Enum = " ",
+				EnumMember = " ",
+				Event = " ",
+				Field = " ",
+				File = " ",
+				Folder = "󰉋 ",
+				Function = " ",
+				Interface = " ",
+				Key = " ",
+				Keyword = " ",
+				Method = " ",
+				Module = " ",
+				Namespace = " ",
+				Null = "󰟢 ",
+				Number = " ",
+				Object = " ",
+				Operator = " ",
+				Package = " ",
+				Property = " ",
+				Reference = " ",
+				Snippet = " ",
+				String = " ",
+				Struct = " ",
+				Text = " ",
+				TypeParameter = " ",
+				Unit = " ",
+				Value = " ",
+				Variable = " ",
+			},
+			highlight = true,
+			lsp = {
+				auto_attach = true,
+				preference = {
+					"templ",
+					"ts_ls",
+				},
+			},
+			click = true,
+			separator = "  ",
+			depth_limit = 0,
+			depth_limit_indicator = "..",
+		})
+		local breadcrumbs = require("breadcrumbs")
+		vim.list_extend(breadcrumbs.winbar_filetype_exclude, {
+			"snacks_dashboard",
+			"snacks_picker_input",
+			"snacks_picker_list",
+			"snacks_picker_preview",
+			"snacks_input",
+			"snacks_notif",
+			"snacks_terminal",
+			"which-key",
+		})
+		breadcrumbs.setup()
+	end,
+}

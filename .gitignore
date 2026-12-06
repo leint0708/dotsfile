@@ -1,0 +1,13 @@
+# Python bytecode
+**/__pycache__/
+*.py[cod]
+
+# Cloned third-party plugins (bootstrapped by install.sh)
+config/ranger/plugins/ranger_devicons/
+
+# Runtime caches / editor backups
+config/fcitx5/conf/cached_layouts
+*.swp
+*.swo
+*~
+.DS_Store

@@ -1,0 +1,38 @@
+# Core Hyprland & Wayland session
+hyprland
+uwsm
+waybar
+rofi
+awww
+hyprlock
+wl-clipboard
+brightnessctl
+playerctl
+pipewire
+wireplumber
+
+# Terminal, Shell & CLI
+kitty
+zsh
+neovim
+ranger
+imv
+bat
+eza
+fzf
+fd
+ripgrep
+imagemagick
+python
+
+# Input method (Vietnamese)
+fcitx5
+fcitx5-bamboo
+fcitx5-configtool
+fcitx5-gtk
+fcitx5-qt
+
+# Fonts
+otf-geist-mono-nerd
+ttf-font-awesome
+noto-fonts-cjk

@@ -1,0 +1,15 @@
+configuration {
+	modi: "drun";
+	show-icons: true;
+	drun-display-format: "{name}";
+	display-drun: " ";
+	font: "GeistMono Nerd Font 12";
+	dpi: 96;
+	hover-select: false;
+	disable-history: false;
+	sorting-method: "fzf";
+	matching: "fuzzy";
+	scroll-method: 0;
+}
+
+@theme "gruvbox-dark"
