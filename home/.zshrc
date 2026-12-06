@@ -3,8 +3,10 @@ export PATH="$HOME/.local/bin:$PATH"
 export EDITOR="${EDITOR:-nvim}"
 
 # Run neofetch on interactive terminal startup (above P10k instant prompt to avoid warnings)
+_NEOFETCH_VISIBLE=0
 if [[ -o interactive && -t 1 ]] && command -v neofetch >/dev/null 2>&1; then
   neofetch
+  _NEOFETCH_VISIBLE=1
 fi
 
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
@@ -150,3 +152,32 @@ fi
 
 # Powerlevel10k user configuration (run `p10k configure` anytime to customize)
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+
+# Auto-refresh neofetch in open idle shells when theme-switcher.py switches themes
+if [[ -o interactive && -t 1 ]]; then
+  _NF_PID_DIR="${XDG_RUNTIME_DIR:-/tmp}/zsh-neofetch-pids"
+  mkdir -p "$_NF_PID_DIR" 2>/dev/null
+  autoload -Uz add-zsh-hook
+  _neofetch_track_preexec() {
+    case "${1%% *}" in
+      neofetch) _NEOFETCH_VISIBLE=1 ;;
+      *)        _NEOFETCH_VISIBLE=0 ;;
+    esac
+  }
+  _neofetch_cleanup_pid() {
+    rm -f "${_NF_PID_DIR}/$$" 2>/dev/null
+  }
+  add-zsh-hook preexec _neofetch_track_preexec
+  add-zsh-hook zshexit _neofetch_cleanup_pid
+
+  TRAPUSR2() {
+    if [[ "${_NEOFETCH_VISIBLE:-0}" -eq 1 && -z "$BUFFER" ]] && zle && command -v neofetch >/dev/null 2>&1; then
+      zle -I
+      [[ "$TERM" == *kitty* ]] && printf '\033_Ga=d,d=A\033\\'
+      printf '\033[H\033[2J\033[3J'
+      neofetch
+      zle reset-prompt
+    fi
+  }
+  : > "${_NF_PID_DIR}/$$"
+fi

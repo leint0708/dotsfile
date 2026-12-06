@@ -29,6 +29,7 @@ hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
 -- Omit GTK_IM_MODULE globally on Wayland so GTK uses native text-input-v3
 hl.env("XMODIFIERS", "@im=fcitx")
 hl.env("QT_IM_MODULE", "fcitx")
+hl.env("QT_STYLE_OVERRIDE", "breeze")
 hl.env("SDL_IM_MODULE", "fcitx")
 hl.env("GLFW_IM_MODULE", "ibus")
 

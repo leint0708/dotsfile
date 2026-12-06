@@ -30,6 +30,7 @@
         "network",
         "tray",
         "clock",
+        "battery",
         "custom/power"
     ],
 
@@ -132,11 +133,11 @@
             "weeks-pos": "right",
             "on-scroll": 1,
             "format": {
-                "months": "<span color='#c0caf5'><b>{}</b></span>",
-                "days": "<span color='#a9b1d6'>{}</span>",
-                "weeks": "<span color='#565f89'>W{}</span>",
-                "weekdays": "<span color='#bb9af7'><b>{}</b></span>",
-                "today": "<span background='#7aa2f7' color='#16161e'><b> {} </b></span>"
+                "months": "<span color='#fbf1c7'><b>{}</b></span>",
+                "days": "<span color='#ebdbb2'>{}</span>",
+                "weeks": "<span color='#928374'>W{}</span>",
+                "weekdays": "<span color='#fabd2f'><b>{}</b></span>",
+                "today": "<span background='#fe8019' color='#1d2021'><b> {} </b></span>"
             }
         },
         "actions": {
@@ -153,12 +154,13 @@
         "format-disconnected": "Disconnected",
         "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}/{cidr}",
         "tooltip-format-ethernet": "{ifname}\n{ipaddr}/{cidr}",
-        "on-click": "nm-connection-editor"
+        "on-click": "$HOME/.config/hypr/scripts/wifi-menu.py",
+        "on-click-right": "nm-connection-editor"
     },
 
     "wireplumber": {
         "format": "{icon} {volume}%",
-        "format-muted": "  Muted",
+        "format-muted": "  Muted",
         "format-icons": [" ", " ", " "],
         "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
         "on-scroll-up": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+",
@@ -183,6 +185,22 @@
         "interval": 5,
         "signal": 8,
         "on-click": "$HOME/.config/hypr/scripts/todo.sh"
+    },
+
+    "battery": {
+        "bat": "BAT0",
+        "adapter": "ADP0",
+        "interval": 10,
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon} {capacity}%",
+        "format-charging": "󰂄 {capacity}%",
+        "format-plugged": "󰂄 {capacity}%",
+        "format-full": "󰁹 {capacity}%",
+        "format-icons": ["󰂎", "󰁺", "󰁼", "󰁾", "󰂀", "󰁹"],
+        "tooltip-format": "{timeTo}\nPower: {power:.1f}W"
     },
 
     "custom/power": {

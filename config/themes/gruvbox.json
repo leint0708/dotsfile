@@ -2,8 +2,10 @@
   "name": "gruvbox",
   "display_name": "Gruvbox Dark",
   "wallpaper_dir": "~/.local/share/assets/wallpaper/gruvbox",
+  "neofetch_image": "~/.local/share/assets/neofetch/gruvbox.jpg",
   "bat_theme": "gruvbox-dark",
   "nvim_colorscheme": "gruvbox",
+  "firefox_theme_id": "{eb8c4a94-e603-49ef-8e81-73d3c4cc04ff}",
   "colors": {
     "bg0_h": "#1d2021",
     "bg0": "#282828",

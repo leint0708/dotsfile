@@ -1,0 +1,20 @@
+@import "gruvbox-dark"
+
+window {
+	width:            520px;
+}
+
+entry {
+	placeholder:      "Search Wi-Fi ...";
+}
+
+listview {
+	lines:            10;
+	columns:          1;
+	fixed-height:     false;
+}
+
+element {
+	padding:          7px 10px;
+	children:         [ element-text ];
+}

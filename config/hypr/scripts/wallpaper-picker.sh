@@ -129,6 +129,12 @@ if ! "$WW" query >/dev/null 2>&1; then
 fi
 
 printf '%s' "$chosen" > "$STATE_FILE"
+ln -sf "$chosen" "${HOME}/.cache/hyprlock-wallpaper.png"
+for sddm_bg in "${HOME}/.local/share/sddm-theme/hyprlock-style/background.png" "/usr/share/sddm/themes/hyprlock-style/background.png"; do
+    if [[ -w "$sddm_bg" ]]; then
+        cat "$chosen" > "$sddm_bg" 2>/dev/null || true
+    fi
+done
 
 exec "$WW" img "$chosen" \
     --transition-type random \

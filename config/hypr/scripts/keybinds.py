@@ -56,6 +56,14 @@ def infer_description(rhs: str, key: str) -> str:
         return "Toggle keybinding cheatsheet"
     if "power-menu.sh" in rhs:
         return "Toggle power menu (rofi)"
+    if "wifi-menu.py" in rhs:
+        return "Toggle internet / Wi-Fi menu (rofi)"
+    if "screenshot.sh area" in rhs:
+        return "Snipping tool — capture area (copy & save)"
+    if "screenshot.sh screen" in rhs:
+        return "Capture active monitor (copy & save)"
+    if "screenshot.sh window" in rhs:
+        return "Capture active window (copy & save)"
     if "window.close" in rhs:
         return "Close active window"
     if "hyprshutdown" in rhs:

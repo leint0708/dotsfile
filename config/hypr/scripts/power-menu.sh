@@ -75,10 +75,11 @@ case "$chosen" in
         systemctl reboot
         ;;
     "$ICON_LOCK")
+        sleep 0.1
         if command -v hyprlock >/dev/null 2>&1; then
-            exec hyprlock
+            pidof hyprlock >/dev/null 2>&1 || exec hyprlock
         elif command -v swaylock >/dev/null 2>&1; then
-            exec swaylock
+            pidof swaylock >/dev/null 2>&1 || exec swaylock
         else
             loginctl lock-session
         fi

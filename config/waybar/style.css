@@ -28,6 +28,7 @@ window#waybar {
 #custom-media-next,
 #custom-todo,
 #clock,
+#battery,
 #network,
 #wireplumber,
 #backlight,
@@ -130,6 +131,10 @@ window#waybar {
 #network.disconnected,
 #wireplumber.muted {
     color: @fg4;
+}
+
+#battery.critical:not(.charging) {
+    color: @accent;
 }
 
 #tray {

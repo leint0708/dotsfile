@@ -1,0 +1,15 @@
+[SddmGreeterTheme]
+Name=Hyprlock Style
+Description=Minimalist Hyprlock-matched SDDM Qt6 theme (synced with Gruvbox Dark / Tokyo Night)
+Author=leint
+Copyright=(c) 2026 leint
+License=MIT
+Type=sddm-theme
+Version=1.0
+Website=
+Screenshot=
+MainScript=Main.qml
+ConfigFile=theme.conf
+TranslationsDirectory=
+Email=
+QtVersion=6

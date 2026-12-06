@@ -1,16 +1,16 @@
 # Hyprland Dotfiles
 
-Arch Linux + Hyprland (`0.57+` Lua config) minimalist rice featuring sharp square borders, `GeistMono Nerd Font`, and a live Rofi theme switcher (**Gruvbox Dark** & **Tokyo Night**).
+Arch / CachyOS + Hyprland (`0.57+` Lua config) minimalist rice featuring sharp square borders, `GeistMono Nerd Font`, and a live Rofi theme switcher (**Gruvbox Dark** & **Tokyo Night**).
 
 ## Stack
 
-- **WM / Compositor**: Hyprland (modular Lua config) + UWSM
-- **Bar**: Waybar (minimalist top bar, Japanese kanji workspaces, MPRIS, todo counter, Gruvbox/Tokyo Night calendar)
-- **Menus**: Rofi (app launcher, keybinding cheatsheet, sharp uncropped wallpaper picker, 5-action power menu, live theme switcher)
-- **Wallpaper**: `awww` (per-theme wallpaper folders + random transitions)
-- **Terminal & Shell**: Kitty + Zsh + Powerlevel10k + Neofetch (Kitty image backend)
-- **Editor & Files**: Neovim (`lazy.nvim`, live theme-synced colorscheme & `lualine`), Ranger (`bat` previews + `ranger_devicons`), `imv`
-- **Desktop Extras**: Floating zero-UI Vim todo window (`~/todo-list.md`), Fcitx5 + Bamboo IME, GTK3/GTK4 + fontconfig
+- **WM / Compositor**: Hyprland (modular Lua config) + UWSM + Hyprlock + Qt6 SDDM theme
+- **Bar**: Waybar (minimalist top bar, Japanese kanji workspaces, MPRIS, todo counter, Wi-Fi menu, battery, live-themed calendar)
+- **Menus**: Rofi (app launcher, keybinding cheatsheet, Wi-Fi/Ethernet menu, uncropped wallpaper picker, 5-action power menu, live theme switcher)
+- **Wallpaper & Screenshots**: `awww` (per-theme wallpaper folders + random transitions), `grim` + `slurp` (`SUPER + SHIFT + S` / `Print`)
+- **Terminal & Shell**: Kitty + Zsh + Powerlevel10k + Neofetch (live theme image sync) + Cava (live gradient sync)
+- **Apps**: Neovim (`lazy.nvim`, live theme & `lualine` sync), Ranger (`bat` previews + `ranger_devicons`), `imv`, Firefox (live AutoConfig theme sync), Spotify / Spicetify (`SystemSync` live color sync)
+- **Desktop Extras**: Floating zero-UI Neovim todo window (`~/todo-list.md` with `blink.cmp` + `nvim-autopairs` + `mini.surround`), Fcitx5 + Bamboo IME, GTK3/GTK4 + KDE/Qt6 + fontconfig
 
 ## Keybindings
 
@@ -21,7 +21,9 @@ Arch Linux + Hyprland (`0.57+` Lua config) minimalist rice featuring sharp squar
 | `SUPER + SPACE` | App launcher (`rofi`) |
 | `SUPER + T` | Wallpaper changer (`rofi`) |
 | `SUPER + SHIFT + T` | Theme switcher (`rofi`) |
+| `SUPER + I` | Wi-Fi / Ethernet menu (`rofi`) |
 | `SUPER + N` | Toggle floating todo list |
+| `SUPER + SHIFT + S` / `Print` | Screenshot (area / screen / window) |
 | `SUPER + /` | Keybinding cheatsheet (`rofi`) |
 | `SUPER + W` | Close active window |
 | `SUPER + SHIFT + Q` | Power menu (`rofi`) |
@@ -32,47 +34,33 @@ Arch Linux + Hyprland (`0.57+` Lua config) minimalist rice featuring sharp squar
 ## Structure
 
 ```text
-dotfiles/
-├── config/          # Symlinked into ~/.config/
-│   ├── hypr/        # Hyprland Lua configs & scripts (theme, wallpaper, power, keybinds, todo)
+dotsfile/
+├── config/          # Copied into ~/.config/
+│   ├── hypr/        # Hyprland Lua configs, hyprlock & scripts
 │   ├── waybar/      # Waybar layout, styles, and custom scripts
-│   ├── rofi/        # Rofi configs & themes (launcher, cheatsheet, wallpaper, power, theme)
+│   ├── rofi/        # Rofi configs & themes (launcher, wifi, cheatsheet, wallpaper, power, theme)
 │   ├── kitty/       # Kitty terminal config & synced color.conf
 │   ├── nvim/        # Neovim lazy.nvim setup (live theme + lualine sync)
-│   ├── themes/      # JSON palettes (gruvbox.json, tokyonight.json)
+│   ├── cava/        # Cava audio visualizer config & live-synced theme
+│   ├── spicetify/   # Spicetify config & live-synced SystemSync theme
+│   ├── themes/      # JSON palettes (gruvbox.json, tokyonight.json) & Firefox AutoConfig sync
 │   ├── ranger/      # Ranger file manager config & bat scope
 │   ├── imv/         # Image viewer config
 │   ├── neofetch/    # Neofetch config
-│   ├── uwsm/        # UWSM Hyprland environment (NVIDIA MUX setup)
+│   ├── uwsm/        # UWSM Hyprland environment
 │   ├── gtk-3.0/     # GTK3 dark settings & live theme overrides
 │   ├── gtk-4.0/     # GTK4 dark settings & live theme overrides
 │   ├── fontconfig/  # RGB subpixel font rendering
 │   └── fcitx5/      # Fcitx5 + Bamboo IME config
-├── home/            # Symlinked into ~/ (.zshrc, .p10k.zsh)
-├── local/           # Symlinked into ~/.local/ (patched neofetch, wallpapers & assets)
-├── packages.txt     # Arch package list
-└── install.sh       # Idempotent symlink & plugin installer
+├── home/            # Copied into ~/ (.zshrc, .p10k.zsh)
+├── local/           # Copied into ~/.local/ (neofetch, wallpapers, assets, SDDM theme)
+└── packages.txt     # Package list
 ```
 
-## Install (Fresh Arch System)
+## Theme Switching
 
-1. Install packages from `packages.txt`:
-   ```bash
-   grep -vE '^\s*(#|$)' packages.txt | xargs sudo pacman -S --needed
-   ```
-2. Clone and link dotfiles:
-   ```bash
-   git clone https://github.com/leint0708/dotfiles.git ~/dotfiles
-   cd ~/dotfiles
-   ./install.sh
-   ```
-3. Switch theme anytime via **`SUPER + SHIFT + T`** or:
-   ```bash
-   ~/.config/hypr/scripts/theme-switcher.py --apply tokyonight
-   ```
+Switch theme anytime via **`SUPER + SHIFT + T`** or:
 
-## Guides & Setup Logs
-
-- [CachyOS Install Guide](CACHYOS_INSTALL.md)
-- [Hyprland Rice Setup Conversation](docs/conversations/hyprland-setup.md)
-- [Neovim Setup Conversation](docs/conversations/neovim-setup.md)
+```bash
+~/.config/hypr/scripts/theme-switcher.py --apply tokyonight
+```

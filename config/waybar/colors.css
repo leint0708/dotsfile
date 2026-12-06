@@ -1,10 +1,10 @@
-/* Tokyo Night palette for Waybar (auto-generated) */
-@define-color bg0_h  #16161e;
-@define-color bg0    #1a1b26;
-@define-color bg1    #24283b;
-@define-color bg2    #414868;
-@define-color fg0    #c0caf5;
-@define-color fg1    #a9b1d6;
-@define-color fg4    #787c99;
-@define-color gray   #565f89;
-@define-color accent #7aa2f7;
+/* Gruvbox Dark palette for Waybar (auto-generated) */
+@define-color bg0_h  #1d2021;
+@define-color bg0    #282828;
+@define-color bg1    #3c3836;
+@define-color bg2    #504945;
+@define-color fg0    #fbf1c7;
+@define-color fg1    #ebdbb2;
+@define-color fg4    #a89984;
+@define-color gray   #928374;
+@define-color accent #fe8019;

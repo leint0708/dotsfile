@@ -11,7 +11,7 @@ hl.config({
         disable_splash_rendering   = true,
         background_color           = theme.hypr_bg,
         font_family                = "GeistMono Nerd Font",
-        focus_on_activate          = true,
+        focus_on_activate          = false,
         vrr                        = 0,
         mouse_move_enables_dpms    = true,
         key_press_enables_dpms     = true,

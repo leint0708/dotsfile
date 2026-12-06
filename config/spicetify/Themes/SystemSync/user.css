@@ -1,0 +1,36 @@
+/*
+ * Original Spotify UI with clean system-theme color mapping.
+ * Zero layout changes — only maps Encore surface/accent tokens
+ * so hardcoded Spotify green/charcoal values follow the active theme.
+ */
+:root {
+  --spice-main-elevated: var(--spice-main) !important;
+  --spice-highlight: var(--spice-main-secondary) !important;
+  --spice-highlight-elevated: var(--spice-main-secondary) !important;
+}
+
+.encore-dark-theme,
+.encore-dark-theme .encore-base-set {
+  --background-base: var(--spice-main);
+  --background-highlight: var(--spice-main-secondary);
+  --background-press: var(--spice-sidebar);
+  --background-elevated-base: var(--spice-main-secondary);
+  --background-elevated-highlight: var(--spice-button-disabled);
+  --background-elevated-press: var(--spice-sidebar);
+  --text-base: var(--spice-text);
+  --text-subdued: var(--spice-subtext);
+  --text-bright-accent: var(--spice-button);
+  --essential-bright-accent: var(--spice-button);
+  --essential-subdued: var(--spice-button-disabled);
+}
+
+.encore-dark-theme .encore-bright-accent-set {
+  --background-base: var(--spice-button) !important;
+  --background-highlight: var(--spice-button-active) !important;
+  --background-press: var(--spice-button) !important;
+  --background-elevated-base: var(--spice-button) !important;
+  --background-elevated-highlight: var(--spice-button-active) !important;
+  --background-elevated-press: var(--spice-button) !important;
+  --text-base: var(--spice-nav-active-text) !important;
+  --essential-base: var(--spice-nav-active-text) !important;
+}
