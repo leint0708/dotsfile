@@ -70,3 +70,9 @@ dotfiles/
    ```bash
    ~/.config/hypr/scripts/theme-switcher.py --apply tokyonight
    ```
+
+## Guides & Setup Logs
+
+- [CachyOS Install Guide](CACHYOS_INSTALL.md)
+- [Hyprland Rice Setup Conversation](docs/conversations/hyprland-setup.md)
+- [Neovim Setup Conversation](docs/conversations/neovim-setup.md)
